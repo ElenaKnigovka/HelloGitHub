@@ -1,0 +1,25 @@
+name: HelloGitHub Workflow
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Run a simple echo command
+        run: echo "Hello, GitHub Actions!"
+
+      - name: Install dependencies (example)
+        run: npm install
+        working-directory: ./
+
+      - name: Build (example)
+        run: npm run build
+        working-directory: ./
